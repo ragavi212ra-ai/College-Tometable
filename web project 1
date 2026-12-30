@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>II BSC IT - Class Timetable</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px 15px;
+    font-family: 'Trebuchet MS', Arial, sans-serif;
+    background: linear-gradient(135deg,#eee8ff,#faf7ff,#e8eaff);
+    color: #51436d;
+}
+
+.container {
+    max-width: 1250px;
+    margin: auto;
+}
+
+/* HEADER */
+
+.heading {
+    text-align: center;
+    padding: 35px 15px;
+    background: linear-gradient(135deg,#7964ad,#a18acb,#c4b1e6);
+    color: white;
+    border-radius: 25px;
+    box-shadow: 0 8px 25px #c9bce0;
+}
+
+.heading h1 {
+    font-size: 27px;
+    letter-spacing: 1px;
+}
+
+.heading h2 {
+    color: #fff0c9;
+}
+
+.details {
+    display: inline-block;
+    background: #ffffff30;
+    padding: 12px 25px;
+    border-radius: 15px;
+    line-height: 2;
+    font-weight: bold;
+}
+
+.subtitle {
+    color: #f8eaff;
+    font-style: italic;
+}
+
+/* DIGITAL CLOCK */
+
+.clock-card {
+    background: white;
+    padding: 18px;
+    text-align: center;
+    border-radius: 18px;
+    margin: 22px auto;
+    box-shadow: 0 4px 15px #d9cce9;
+}
+
+.clock {
+    font-size: 30px;
+    font-weight: bold;
+    color: #8065aa;
+    letter-spacing: 2px;
+}
+
+.date {
+    color: #9b89b4;
+    margin-top: 5px;
+}
+
+/* TABLE */
+
+.table-box {
+    background: #ffffffb8;
+    padding: 15px;
+    border-radius: 22px;
+    overflow-x: auto;
+    box-shadow: 0 5px 20px #d5c8e6;
+    margin-top: 20px;
+}
+
+table {
+    width: 100%;
+    min-width: 1050px;
+    border-spacing: 5px;
+    border-collapse: separate;
+    text-align: center;
+}
+
+th {
+    background: #806ca8;
+    color: white;
+    padding: 14px 7px;
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+td {
+    padding: 14px 7px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.day {
+    background: #e6dafa;
+    color: #674d91;
+}
+
+.timing-row td {
+    background: #eee9fa;
+    color: #705c8c;
+    font-size: 11px;
+}
+
+.os { background: #f8dce9; }
+.tamil { background: #fff0c9; }
+.english { background: #d8f0f5; }
+.linux { background: #dcefdc; }
+.iot { background: #ffdfd2; }
+.vac { background: #f6dce9; }
+.lab { background: #e9d5f3; }
+
+.break {
+    background: #ffe4b8 !important;
+    color: #895c31 !important;
+}
+
+.lunch {
+    background: #d7edeb !important;
+    color: #39736d !important;
+}
+
+.nap {
+    background: #e7ddfa !important;
+    color: #72549c !important;
+}
+
+/* TODAY HIGHLIGHT */
+
+.today-row td,
+.today-row th {
+    outline: 3px solid #8e70bd;
+    outline-offset: -3px;
+}
+
+.today-row .day::after {
+    content: " ★";
+    color: #8a62bb;
+}
+
+/* SECTION HEADINGS */
+
+.section-title {
+    text-align: center;
+    color: #8063a6;
+    margin: 35px 0 20px;
+    font-size: 23px;
+}
+
+/* STAFF CARDS */
+
+.staff-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+    gap: 15px;
+}
+
+.staff-card {
+    background: white;
+    padding: 20px;
+    text-align: center;
+    border-radius: 18px;
+    box-shadow: 0 4px 12px #d9cce9;
+    border: 1px solid #e8def5;
+    transition: 0.3s;
+}
+
+.staff-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px #c5b4dd;
+}
+
+.staff-icon {
+    font-size: 32px;
+}
+
+.staff-card h3 {
+    color: #8063a6;
+    font-size: 16px;
+}
+
+.staff-card p {
+    font-size: 13px;
+    color: #81758f;
+}
+
+/* SUBJECT LEGEND */
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    background: white;
+    padding: 22px;
+    border-radius: 18px;
+    box-shadow: 0 4px 12px #d9cce9;
+}
+
+.legend-item {
+    padding: 10px 15px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* DEFINITIONS */
+
+.definitions {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px #d9cce9;
+}
+
+.definitions li {
+    background: #f7f2fc;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 12px;
+    line-height: 1.7;
+}
+
+.definitions b {
+    color: #8063a6;
+}
+
+/* BUTTONS */
+
+.buttons {
+    text-align: center;
+    margin: 25px 0;
+}
+
+button {
+    border: none;
+    padding: 13px 22px;
+    margin: 6px;
+    background: #8065aa;
+    color: white;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #604785;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    padding: 25px;
+    background: #a38bc9;
+    color: white;
+    border-radius: 18px;
+    line-height: 1.8;
+    margin-top: 25px;
+}
+
+.prepared {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 9px 20px;
+    background: #ffffff30;
+    border-radius: 15px;
+    font-weight: bold;
+}
+
+/* MOBILE */
+
+@media(max-width:600px) {
+    body {
+        padding: 12px;
+    }
+
+    .heading h1 {
+        font-size: 20px;
+    }
+
+    .clock {
+        font-size: 25px;
+    }
+}
+
+/* PRINT */
+
+@media print {
+    body {
+        background: white;
+        padding: 0;
+    }
+
+    .buttons {
+        display: none;
+    }
+
+    .container {
+        max-width: 100%;
+    }
+
+    .table-box,
+    .staff-card,
+    .definitions,
+    .clock-card {
+        box-shadow: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- COLLEGE HEADER -->
+
+<div class="heading">
+
+<p class="subtitle">✦ A JOURNEY OF LEARNING ✦</p>
+
+<h1>SASURIE COLLEGE OF ARTS &amp; SCIENCE</h1>
+
+<h2>VIJAYAMANGALAM, TIRUPUR</h2>
+
+<hr style="width:60%;border:1px solid white">
+
+<h2>♡ CLASS TIME TABLE ♡</h2>
+
+<h2>II BSC IT</h2>
+
+<div class="details">
+Batch : 2025 - 2028
+<br>
+Academic Year : 2026 - 2027
+</div>
+
+</div>
+
+<!-- DIGITAL CLOCK -->
+
+<div class="clock-card">
+
+<h3>♡ CURRENT TIME ♡</h3>
+
+<div class="clock" id="clock">00:00:00</div>
+
+<div class="date" id="date"></div>
+
+</div>
+
+<!-- CLASS TIMETABLE -->
+
+<div class="table-box">
+
+<table id="timetable">
+
+<tr>
+<th rowspan="2">DAY</th>
+<th>HOUR 1</th>
+<th>HOUR 2</th>
+<th class="break">BREAK</th>
+<th>HOUR 3</th>
+<th>HOUR 4</th>
+<th class="lunch">LUNCH</th>
+<th>HOUR 5</th>
+<th class="nap">MIND REFRESH</th>
+<th>HOUR 6</th>
+<th class="break">BREAK</th>
+<th>HOUR 7</th>
+</tr>
+
+<tr class="timing-row">
+<td>9:00 - 9:45 AM</td>
+<td>9:45 - 10:30 AM</td>
+<td>10:30 - 10:45 AM</td>
+<td>10:45 - 11:30 AM</td>
+<td>11:30 - 12:15 PM</td>
+<td>12:15 - 1:15 PM</td>
+<td>1:15 - 2:00 PM</td>
+<td>2:00 - 2:15 PM</td>
+<td>2:15 - 3:00 PM</td>
+<td>3:00 - 3:15 PM</td>
+<td>3:15 - 4:00 PM</td>
+</tr>
+
+<tr>
+<th class="day">Monday</th>
+<td class="os">OS</td>
+<td class="tamil">TAMIL</td>
+<td class="break" rowspan="5">REFRESHMENT<br>BREAK</td>
+<td class="english">ENGLISH</td>
+<td class="lab">WEB-LAB</td>
+<td class="lunch" rowspan="5">LUNCH<br>TIME</td>
+<td class="linux">LINUX &amp; SHELL<br>PROGRAMMING</td>
+<td class="nap" rowspan="5">MIND<br>REFRESH</td>
+<td class="iot">IOT</td>
+<td class="break" rowspan="5">REFRESHMENT<br>BREAK</td>
+<td class="vac">VAC</td>
+</tr>
+
+<tr>
+<th class="day">Tuesday</th>
+<td class="tamil">TAMIL</td>
+<td class="os">OS</td>
+<td class="english">ENGLISH</td>
+<td class="lab">WEB-LAB</td>
+<td class="lab">WEB-LAB</td>
+<td class="lab">WEB-LAB</td>
+<td class="vac">VAC</td>
+</tr>
+
+<tr>
+<th class="day">Wednesday</th>
+<td class="lab">LINUX &amp; SHELL<br>PROGRAMMING LAB</td>
+<td class="lab">LINUX &amp; SHELL<br>PROGRAMMING LAB</td>
+<td class="linux">LINUX &amp; SHELL<br>PROGRAMMING</td>
+<td class="iot">IOT</td>
+<td class="tamil">TAMIL</td>
+<td class="iot">IOT</td>
+<td class="vac">VAC</td>
+</tr>
+
+<tr>
+<th class="day">Thursday</th>
+<td class="os">OS</td>
+<td class="linux">LINUX &amp; SHELL<br>PROGRAMMING</td>
+<td class="iot">IOT</td>
+<td class="linux">LINUX &amp; SHELL<br>PROGRAMMING</td>
+<td class="english">ENGLISH</td>
+<td class="tamil">TAMIL</td>
+<td class="vac">VAC</td>
+</tr>
+
+<tr>
+<th class="day">Friday</th>
+<td class="english">ENGLISH</td>
+<td class="os">OS</td>
+<td class="tamil">TAMIL</td>
+<td class="linux">LINUX &amp; SHELL<br>PROGRAMMING</td>
+<td class="iot">IOT</td>
+<td class="tamil">TAMIL</td>
+<td class="vac">VAC</td>
+</tr>
+
+</table>
+</div>
+
+<!-- SUBJECT COLOUR GUIDE -->
+
+<h2 class="section-title">✿ SUBJECT COLOUR GUIDE ✿</h2>
+
+<div class="legend">
+
+<div class="legend-item os">OS</div>
+<div class="legend-item tamil">TAMIL</div>
+<div class="legend-item english">ENGLISH</div>
+<div class="legend-item linux">LINUX &amp; SHELL PROGRAMMING</div>
+<div class="legend-item iot">IOT</div>
+<div class="legend-item lab">WEB DEVELOPMENT LAB</div>
+<div class="legend-item vac">VAC</div>
+<div class="legend-item break">TEA BREAK</div>
+<div class="legend-item lunch">LUNCH</div>
+<div class="legend-item nap">MIND REFRESH</div>
+
+</div>
+
+<!-- STAFF PROFILES -->
+
+<h2 class="section-title">♡ OUR FACULTY MEMBERS ♡</h2>
+
+<div class="staff-grid">
+
+<div class="staff-card">
+<div class="staff-icon">👨🏻‍🏫</div>
+<h3>Mr. Arunraj Sir</h3>
+<p>Operating System</p>
+<p>Linux &amp; Shell Programming</p>
+<p>Linux &amp; Shell Programming Lab</p>
+</div>
+
+<div class="staff-card">
+<div class="staff-icon">👩🏻‍🏫</div>
+<h3>Ms. Abirami Mam</h3>
+<p>Internet of Things</p>
+</div>
+
+<div class="staff-card">
+<div class="staff-icon">👨🏻‍🏫</div>
+<h3>Mr. Jagadeesan Sir</h3>
+<p>Web Development Lab</p>
+</div>
+
+<div class="staff-card">
+<div class="staff-icon">👩🏻‍🏫</div>
+<h3>Mrs. Latha Mam</h3>
+<p>Tamil Language</p>
+</div>
+
+<div class="staff-card">
+<div class="staff-icon">👩🏻‍🏫</div>
+<h3>Mrs. Krishnakumari Mam</h3>
+<p>English Language</p>
+</div>
+
+</div>
+
+<!-- SUBJECT DEFINITIONS -->
+
+<h2 class="section-title">
+✿ SUBJECT ABBREVIATIONS &amp; DEFINITIONS ✿
+</h2>
+
+<div class="definitions">
+
+<ol>
+
+<li>
+<b>OS - Operating System</b><br>
+An Operating System is system software that manages computer hardware and software resources.<br>
+<b>Staff:</b> Mr. Arunraj Sir
+</li>
+
+<li>
+<b>IOT - Internet of Things</b><br>
+Internet of Things refers to a network of physical devices connected to the internet to collect and exchange data.<br>
+<b>Staff:</b> Ms. Abirami Mam
+</li>
+
+<li>
+<b>WEB-LAB - Web Development Lab</b><br>
+Practical sessions for designing and developing websites and web applications.<br>
+<b>Staff:</b> Mr. Jagadeesan Sir
+</li>
+
+<li>
+<b>LINUX &amp; SHELL PROGRAMMING</b><br>
+Linux is an open-source operating system. Shell Programming is used to automate tasks through shell scripts.<br>
+<b>Staff:</b> Mr. Arunraj Sir
+</li>
+
+<li>
+<b>LINUX &amp; SHELL PROGRAMMING LAB</b><br>
+Practical sessions for learning Linux commands and writing shell scripts.<br>
+<b>Staff:</b> Mr. Arunraj Sir
+</li>
+
+<li>
+<b>TAMIL</b><br>
+Tamil Language.<br>
+<b>Staff:</b> Mrs. Latha Mam
+</li>
+
+<li>
+<b>ENGLISH</b><br>
+English Language.<br>
+<b>Staff:</b> Mrs. Krishnakumari Mam
+</li>
+
+<li>
+<b>VAC - Value Added Course</b><br>
+A course designed to provide additional knowledge and practical skills.
+</li>
+
+</ol>
+
+</div>
+
+<!-- BUTTONS -->
+
+<div class="buttons">
+
+<button onclick="window.print()">
+♡ PRINT / SAVE PDF
+</button>
+
+<button onclick="window.scrollTo({top:0,behavior:'smooth'})">
+↑ BACK TO TOP
+</button>
+
+</div>
+
+<!-- FOOTER -->
+
+<div class="footer">
+
+✧ SASURIE COLLEGE OF ARTS &amp; SCIENCE ✧
+
+<br>
+
+II BSC IT | 2026 - 2027
+
+<br>
+
+♡ Learn • Grow • Shine ♡
+
+<br>
+
+<div class="prepared">
+✿ Prepared By: Ragavi ✿
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+// DIGITAL CLOCK
+
+function updateClock() {
+
+    const now = new Date();
+
+    document.getElementById("clock").textContent =
+        now.toLocaleTimeString("en-IN", {
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hour12: true
+        });
+
+    document.getElementById("date").textContent =
+        now.toLocaleDateString("en-IN", {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        });
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+
+
+// TODAY'S TIMETABLE HIGHLIGHT
+
+const days = [
+    "Sunday",
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday"
+];
+
+const today = days[new Date().getDay()];
+
+document.querySelectorAll("#timetable tr").forEach(row => {
+
+    const dayCell = row.querySelector(".day");
+
+    if (dayCell && dayCell.textContent.trim() === today) {
+        row.classList.add("today-row");
+    }
+
+});
+
+</script>
+
+</body>
+</html>
